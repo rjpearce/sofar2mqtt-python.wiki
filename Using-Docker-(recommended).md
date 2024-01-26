@@ -1,5 +1,3 @@
-## Installation - Docker (recommended)
-
 [View sofar2mqtt-python on Dockerhub](https://hub.docker.com/repository/docker/rpearce/sofar2mqtt-python)
 
 ```bash 
