@@ -20,10 +20,10 @@ On the COM port you need to connect:
 
 #### Hardware Version 001
 
-![](https://github.com/rjpearce/sofar2mqtt-python/blob/main/img/ep-ports.png)
+![Hardware Version 001](https://github.com/rjpearce/sofar2mqtt-python/blob/main/img/ep-ports.png)
 
 #### Hardware Version 003
 
-![](https://github.com/rjpearce/sofar2mqtt-python/blob/main/img/ep-ports-hw-v3.png)
+![Hardware Version 003](https://github.com/rjpearce/sofar2mqtt-python/blob/main/img/ep-ports.png)
 
 Thanks to Pali.
