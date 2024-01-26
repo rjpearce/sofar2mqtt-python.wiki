@@ -1,3 +1,5 @@
+## Setup
+
 Note: This is not currently available for the `sofar-me-3000.json` configuration, if you want to copy it across from the sofar-hyd-ep.json please be my guest! :) 
 
 1. Make sure you have the [MQTT plugin](https://www.home-assistant.io/integrations/mqtt/) installed
@@ -55,7 +57,7 @@ Note: This is not currently available for the `sofar-me-3000.json` configuration
 1. Restart/Reload home assistant
 
 
-## Home Assistant Notifications
+## Notifications
 
 Below are some notifications that you might find useful to keep an eye on your Sofar inverter and Batteries.
 
