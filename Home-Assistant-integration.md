@@ -53,3 +53,111 @@ Note: This is not currently available for the `sofar-me-3000.json` configuration
     ```
 
 1. Restart/Reload home assistant
+
+
+## Home Assistant Notifications
+
+Below are some notifications that you might find useful to keep an eye on your Sofar inverter and Batteries.
+
+### Notify on Sofar mode change
+
+```yaml
+alias: Notify on Sofar mode change
+description: ""
+trigger:
+  - platform: state
+    entity_id:
+      - sensor.sofar_mode
+condition: []
+action:
+  - service: notify.mobile_app_device
+    data:
+      title: Sofar mode has changed
+      message: "{{ states('sensor.sofar_mode') }}"
+      data:
+        channel: Sofar Mode
+        ttl: 0
+        priority: high
+        importance: high
+        vibrationPattern: 1, 1, 1, 1, 1
+        ledColor: red
+        alert_once: true
+        notification_icon: mdi:alert-circle
+mode: single
+```
+
+### Notify on Sofar SOC change
+
+```yaml
+alias: Notify on Sofar SOC change
+description: ""
+trigger:
+  - platform: state
+    entity_id:
+      - sensor.sofar_battery_soc
+condition: []
+action:
+  - service: notify.mobile_app_device
+    data:
+      title: Sofar Battery
+      message: "SOC: {{ states('sensor.sofar_battery_soc')}}%"
+      data:
+        channel: Sofar Battery
+        persistent: true
+        notification_icon: mdi:battery-charging-outline
+        importance: low
+        tag: persistent
+mode: single
+```
+
+### Notify when Sofar Inverter State changes
+
+```yaml
+alias: Notify when Sofar Inverter State changes
+description: ""
+trigger:
+  - platform: state
+    entity_id:
+      - sensor.sofar_inverter_state
+condition: []
+action:
+  - service: notify.mobile_app_device
+    data:
+      title: Sofar mode has changed
+      message: "{{ states('sensor.sofar_mode') }}"
+      data:
+        channel: Sofar Mode
+        ttl: 0
+        priority: high
+        importance: high
+        vibrationPattern: 1, 1, 1, 1, 1
+        ledColor: red
+        alert_once: true
+        notification_icon: mdi:alert-circle
+mode: single
+```
+
+### Notify when Sofar data has not changed
+
+```yaml
+alias: Notify when Sofar data has not changed
+description: ""
+trigger:
+  - platform: template
+    value_template: >-
+      {{ now() - states.sensor.sofar_house_consumption_now.last_changed >=
+      timedelta (minutes=10) }}
+action:
+  - service: notify.mobile_app_device
+    data:
+      title: Sofar data is stale
+      message: "{{ states.sensor.sofar_house_consumption_now.last_changed }}"
+      data:
+        channel: Sofar Stale
+        importance: high
+        vibrationPattern: 100, 1000, 100, 1000, 100
+        ledColor: red
+        alert_once: true
+        notification_icon: mdi:alert-circle
+mode: single
+```
