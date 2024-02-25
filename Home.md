@@ -35,3 +35,7 @@ Please do feel free to contribute changes and improvements.
 3. Existing MQTT server
 
 If you want to do the same with ESP32 checkout the other [Sofar2Mqtt](https://github.com/cmcgerty/Sofar2mqtt) project
+
+## Home Assistant auto-discovery
+
+The gateway supports [Home Assistant MQTT discovery](https://www.home-assistant.io/integrations/mqtt#mqtt-discovery). It publishes configuration information automatically, the inverter will appears as an new MQTT device. No more manual configuration in Home Assistant!
